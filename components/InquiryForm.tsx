@@ -59,7 +59,7 @@ export function InquiryForm({ vehicleSlug, locale = 'sq' }: { vehicleSlug?: stri
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
           <span className="eyebrow">{copy.phone}</span>
-          <input name="phone" required maxLength={30} autoComplete="tel" className={field} />
+          <input name="phone" type="tel" inputMode="tel" required maxLength={30} autoComplete="tel" className={field} />
         </label>
         <label className="block">
           <span className="eyebrow">{copy.emailOptional}</span>
