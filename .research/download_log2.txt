@@ -1,0 +1,8 @@
+vehicles 30/168 images 21 failed 0
+vehicles 40/168 images 23 failed 0
+vehicles 50/168 images 48 failed 0
+vehicles 60/168 images 70 failed 0
+vehicles 70/168 images 98 failed 0
+vehicles 80/168 images 123 failed 0
+vehicles 150/168 images 153 failed 0
+DONE vehicles 168 images 174 failed 0 noImg 0

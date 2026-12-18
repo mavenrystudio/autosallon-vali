@@ -1,0 +1,16 @@
+const fs = require('fs');
+const p = 'C:/Users/sylaj/Documents/Qoder/2026-12-14/f5fc3738/.research/feed.html';
+let s = fs.readFileSync(p, 'utf8');
+console.log('len', s.length);
+console.log('creation_time', (s.match(/creation_time/g) || []).length);
+console.log('all_subattachments', (s.match(/all_subattachments/g) || []).length);
+console.log('story_fbid', (s.match(/story_fbid/g) || []).length);
+console.log('"nodes"', (s.match(/"nodes"/g) || []).length);
+console.log('mediaset_token', (s.match(/mediaset_token/g) || []).length);
+console.log('pfbid', (s.match(/pfbid[A-Za-z0-9_-]{20,}/g) || []).length);
+console.log('--- ctx creation_time ---');
+let i = s.indexOf('creation_time');
+console.log(JSON.stringify(s.slice(Math.max(0,i-1500), i+600)));
+console.log('--- ctx all_subattachments ---');
+let j = s.indexOf('all_subattachments');
+console.log(JSON.stringify(s.slice(Math.max(0,j-1200), j+400)));

@@ -1,0 +1,40 @@
+{
+ "vehicles": 168,
+ "published": 162,
+ "archivedReposts": 6,
+ "withImages": 168,
+ "withPrice": 5,
+ "byBrand": {
+  "Volkswagen": 88,
+  "Audi": 39,
+  "BMW": 14,
+  "Jaguar": 1,
+  "Mercedes-Benz": 19,
+  "Renault": 1,
+  "Land Rover": 2,
+  "Škoda": 2,
+  "Opel": 1,
+  "SEAT": 1
+ },
+ "byStatus": {
+  "unverified": 168
+ },
+ "byFuel": {
+  "Diesel": 109,
+  "n/p": 55,
+  "Benzin": 4
+ },
+ "byTransmission": {
+  "DSG": 61,
+  "Automatik": 45,
+  "n/p": 43,
+  "Manuell": 18,
+  "Tiptronic": 1
+ },
+ "withYear": 158,
+ "withMileage": 81,
+ "yearRange": [
+  2002,
+  2023
+ ]
+}

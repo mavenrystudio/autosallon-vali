@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.next-build/
+prisma/generated/
+out/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# Research scratch output
+.research/_chk/
+.research/_tmp_img/

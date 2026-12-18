@@ -1,0 +1,318 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0d0f;
+  --color-surface: #14181b;
+  --color-raised: #1c2125;
+  --color-ivory: #f2f0eb;
+  --color-muted: #9ca4a8;
+  /* The dealership's own mark is red, so red stays a semantic alert colour and
+     never an interface accent. Champagne and bronze carry the brand voice instead. */
+  --color-signal: #b8434c;
+  --color-champagne: #c9a876;
+  --color-bronze: #9e7f53;
+  --color-silver: #c3c9cc;
+
+  --font-display: var(--font-cormorant), Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* One deliberate scale instead of per-component clamp() values: the display
+     steps are a ratio apart, so a heading never needs an arbitrary size. */
+  /* Uppercase Cormorant carries Albanian diacritics (Ë, Ç), which collide at a
+     tighter leading than the Latin alphabet alone would allow. */
+  --text-hero: clamp(2.25rem, 8.8vw, 6.25rem);
+  --text-hero--line-height: 1.01;
+  --text-hero--letter-spacing: -0.015em;
+  --text-page: clamp(2.1rem, 7vw, 4.5rem);
+  --text-page--line-height: 1.03;
+  --text-page--letter-spacing: -0.015em;
+  --text-section: clamp(1.75rem, 4.4vw, 3.5rem);
+  --text-section--line-height: 1.06;
+  --text-section--letter-spacing: -0.01em;
+  --text-item: clamp(1.3rem, 2.1vw, 1.85rem);
+  --text-item--line-height: 1.14;
+  --text-lede: clamp(0.975rem, 1.35vw, 1.25rem);
+  --text-lede--line-height: 1.62;
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.2;
+  --text-micro--letter-spacing: 0.18em;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ink);
+    color: var(--color-ivory);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* iOS Safari inflates text in landscape unless the page opts out. */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-ink);
+    color: var(--color-ivory);
+    min-width: 0;
+    overflow-x: hidden;
+  }
+
+  /* The skip link target: receiving focus programmatically should not paint a
+     ring around the whole page body. */
+  main:focus {
+    outline: none;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
+  input,
+  select,
+  textarea,
+  button,
+  a {
+    min-width: 0;
+  }
+
+  ::selection {
+    background-color: var(--color-champagne);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 3px;
+  }
+
+  /* WebKit keeps the platform widget appearance for <select>, which paints an
+     opaque light panel and ignores the theme colours, leaving the label
+     unreadable on iOS. Reset the appearance and draw the chevron ourselves. */
+  select {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%239ca4a8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.75 6 6.75 11 1.75'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.875rem center;
+    background-size: 0.6875rem 0.4375rem;
+  }
+
+  option {
+    background-color: var(--color-ink);
+    color: var(--color-ivory);
+  }
+
+  /* iOS before 15.4 only understands the prefixed appearance property, and the
+     CSS optimizer drops it for the modern browser targets. The iOS-only
+     supports query keeps the prefixed reset alive for those devices. */
+  @supports (-webkit-touch-callout: none) {
+    select {
+      -webkit-appearance: none;
+    }
+  }
+
+  /* The viewport is fitted to the screen (viewport-fit=cover), so fixed
+     surfaces reach under the notch. These keep their content clear of it. */
+  @media (orientation: landscape) {
+    body {
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+  }
+
+  .inset-x-page {
+    padding-left: max(1.5rem, env(safe-area-inset-left));
+    padding-right: max(1.5rem, env(safe-area-inset-right));
+  }
+
+  .inset-x-menu {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  .inset-x-sheet {
+    padding-left: max(1.5rem, env(safe-area-inset-left));
+    padding-right: max(1.5rem, env(safe-area-inset-right));
+  }
+
+  .inset-x-bar {
+    padding-left: max(0.75rem, env(safe-area-inset-left));
+    padding-right: max(0.75rem, env(safe-area-inset-right));
+  }
+
+  @media (min-width: 640px) {
+    .inset-x-menu {
+      padding-left: max(1.5rem, env(safe-area-inset-left));
+      padding-right: max(1.5rem, env(safe-area-inset-right));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .inset-x-page {
+      padding-left: max(3rem, env(safe-area-inset-left));
+      padding-right: max(3rem, env(safe-area-inset-right));
+    }
+  }
+
+  /* A scroll reveal starts hidden, so its server-rendered markup carries
+     opacity 0. If the script that reveals it never arrives the section would
+     stay blank, so until the root layout marks the document as scripted every
+     reveal stays visible. */
+  html:not([data-scripted]) [data-reveal],
+  html:not([data-scripted]) [data-video-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  html[data-scripted] [data-video-reveal='pending'] {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+
+  [data-video-reveal='visible'] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Dynamic viewport units landed in Safari 15.4. The plain rule keeps the vh
+     fallback for older iOS, and the @supports block upgrades it where the
+     dynamic units exist. A @utility block cannot be used here: Tailwind keeps
+     only the last declaration of a repeated property, which would drop the
+     fallback. */
+  .min-h-viewport {
+    min-height: 100vh;
+  }
+
+  .max-h-viewport-85 {
+    max-height: 85vh;
+  }
+
+  .max-h-viewport-82 {
+    max-height: 82vh;
+  }
+
+  @supports (height: 100svh) {
+    .min-h-viewport {
+      min-height: 100svh;
+    }
+
+    .max-h-viewport-85 {
+      max-height: 85dvh;
+    }
+
+    .max-h-viewport-82 {
+      max-height: 82dvh;
+    }
+  }
+}
+
+@utility eyebrow {
+  font-size: 0.75rem;
+  line-height: 1.1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+@utility hairline {
+  border-color: color-mix(in oklab, var(--color-ivory) 12%, transparent);
+}
+
+/* Cormorant defaults to old-style figures, so a count like 157 sits at three
+   different heights. Inventory numbers are data: line them up. */
+@utility figures {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Hero entrance. Kept in CSS so the headline is visible without JavaScript and the
+   stagger does not depend on hydration. */
+@utility hero-rise {
+  animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* The hero photograph settles from a slight overcrop so the frame feels like it
+   arrives rather than snapping into place. Transform only, so nothing reflows. */
+@utility hero-photo {
+  animation: hero-photo 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hero-photo {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-video-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 639px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  .eyebrow {
+    letter-spacing: 0.18em;
+  }
+}
