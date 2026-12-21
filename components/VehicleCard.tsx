@@ -38,7 +38,9 @@ export function VehicleCard({
   const image = vehicle.images[0];
   const year = formatYear(vehicle);
   const mileage = formatMileage(vehicle.mileageKm, locale);
-  const price = formatPrice(vehicle.price, locale);
+  const price = vehicle.pricePublished && vehicle.currency
+    ? formatPrice(vehicle.price, vehicle.currency, locale)
+    : null;
   const details = [mileage, vehicle.fuel, vehicle.transmission].filter(Boolean);
   const copy = getMessages(locale);
 

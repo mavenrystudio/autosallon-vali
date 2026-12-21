@@ -89,17 +89,22 @@ export function applyFilters(vehicles: Vehicle[], f: CatalogFilters): Vehicle[] 
     if (f.transmission && v.transmission !== f.transmission) return false;
     if (f.minYear != null && (v.year == null || v.year < f.minYear)) return false;
     if (f.maxYear != null && (v.year == null || v.year > f.maxYear)) return false;
-    if (f.minPrice != null && (v.price == null || v.price < f.minPrice)) return false;
-    if (f.maxPrice != null && (v.price == null || v.price > f.maxPrice)) return false;
+    if (f.minPrice != null && (!v.pricePublished || !v.currency || v.price == null || v.price < f.minPrice)) return false;
+    if (f.maxPrice != null && (!v.pricePublished || !v.currency || v.price == null || v.price > f.maxPrice)) return false;
     if (f.maxMileage != null && (v.mileageKm == null || v.mileageKm > f.maxMileage)) return false;
     return true;
   });
 
   const byPrice = (dir: 1 | -1) => (a: Vehicle, b: Vehicle) => {
-    if (a.price == null && b.price == null) return 0;
-    if (a.price == null) return 1;
-    if (b.price == null) return -1;
-    return (a.price - b.price) * dir;
+    const aCurrency = a.pricePublished && a.currency ? a.currency : null;
+    const bCurrency = b.pricePublished && b.currency ? b.currency : null;
+    const aPrice = aCurrency ? a.price : null;
+    const bPrice = bCurrency ? b.price : null;
+    if (aPrice == null && bPrice == null) return 0;
+    if (aPrice == null) return 1;
+    if (bPrice == null) return -1;
+    if (aCurrency !== bCurrency) return (aCurrency ?? '').localeCompare(bCurrency ?? '');
+    return (aPrice - bPrice) * dir;
   };
   const byYear = (dir: 1 | -1) => (a: Vehicle, b: Vehicle) => {
     if (a.year == null && b.year == null) return 0;
@@ -139,7 +144,10 @@ export function catalogOptions(vehicles: Vehicle[]) {
   const unique = (values: (string | null)[]) =>
     [...new Set(values.filter((v): v is string => Boolean(v)))].sort();
   const years = vehicles.map((v) => v.year).filter((y): y is number => y != null);
-  const prices = vehicles.map((v) => v.price).filter((p): p is number => p != null);
+  const prices = vehicles
+    .filter((vehicle) => vehicle.pricePublished && vehicle.currency)
+    .map((vehicle) => vehicle.price)
+    .filter((price): price is number => price != null);
 
   return {
     brands: unique(vehicles.map((v) => v.brand)),
@@ -234,14 +242,14 @@ export function filterChips(f: CatalogFilters, locale: Locale): FilterChip[] {
     add({
       key: 'minPrice',
       label: copy.priceFromShort,
-      value: formatPrice(f.minPrice, locale) ?? String(f.minPrice),
+      value: formatPrice(f.minPrice, null, locale) ?? String(f.minPrice),
       overrides: { minPrice: null },
     });
   if (f.maxPrice != null)
     add({
       key: 'maxPrice',
       label: copy.priceToShort,
-      value: formatPrice(f.maxPrice, locale) ?? String(f.maxPrice),
+      value: formatPrice(f.maxPrice, null, locale) ?? String(f.maxPrice),
       overrides: { maxPrice: null },
     });
   if (f.maxMileage != null)

@@ -38,10 +38,11 @@ export interface Vehicle {
   fuel: string | null;
   transmission: string | null;
   price: number | null;
+  currency?: string | null;
   pricePublished: boolean;
   status: VehicleStatus;
   featured: boolean;
-  /** Absent only in the static file inventory, where every record is live. */
+  featuredOrder?: number | null;
   published?: boolean;
   equipment: string[];
   description: string;
@@ -62,6 +63,9 @@ export interface Contact {
   secondaryPhone: string;
   secondaryPhoneDisplay: string;
   location: string;
+  facebookUrl?: string | null;
+  instagramUrl?: string | null;
+  availableLanguages?: string[];
 }
 
 const assetUrlSchema = z.string().refine((value) => {

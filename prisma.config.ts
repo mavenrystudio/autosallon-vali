@@ -11,7 +11,7 @@ const migrationUrl =
 export default defineConfig({
   schema: 'prisma/schema.prisma',
   migrations: {
-    path: 'prisma/migrations',
+    path: 'prisma/migrations_clean',
     seed: 'tsx prisma/seed.ts',
   },
   ...(migrationUrl ? { datasource: { url: migrationUrl } } : {}),

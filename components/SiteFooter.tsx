@@ -2,12 +2,13 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import type { Contact } from '@/lib/inventory';
 import { telHref, whatsappHref } from '@/lib/format';
-import { DIRECTIONS_URL, FACEBOOK_URL, SITE_NAME } from '@/lib/site';
+import { directionsUrl, FACEBOOK_URL, SITE_NAME } from '@/lib/site';
 import { getMessages, localizeHref, type Locale } from '@/lib/i18n';
 
 export function SiteFooter({ contact, locale }: { contact: Contact; locale: Locale }) {
   const year = new Date().getFullYear();
   const copy = getMessages(locale);
+  const facebookUrl = contact.facebookUrl === undefined ? FACEBOOK_URL : contact.facebookUrl;
 
   return (
     <footer className="border-t border-ivory/10 bg-ink">
@@ -54,7 +55,7 @@ export function SiteFooter({ contact, locale }: { contact: Contact; locale: Loca
               </li>
               <li>
                 <a
-                  href={DIRECTIONS_URL}
+                  href={directionsUrl(contact.location)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center text-ivory/80 transition-colors hover:text-champagne"
@@ -95,17 +96,32 @@ export function SiteFooter({ contact, locale }: { contact: Contact; locale: Loca
             <div>
               <h2 className="eyebrow text-bronze">{copy.networks}</h2>
               <ul className="mt-4 space-y-1 text-sm sm:mt-5">
-                <li>
-                  <a
-                    href={FACEBOOK_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-1.5 text-ivory/80 transition-colors hover:text-champagne"
-                  >
-                    Facebook
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-                  </a>
-                </li>
+                {facebookUrl && (
+                  <li>
+                    <a
+                      href={facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-ivory/80 transition-colors hover:text-champagne"
+                    >
+                      Facebook
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                    </a>
+                  </li>
+                )}
+                {contact.instagramUrl && (
+                  <li>
+                    <a
+                      href={contact.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-ivory/80 transition-colors hover:text-champagne"
+                    >
+                      Instagram
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                    </a>
+                  </li>
+                )}
               </ul>
             </div>
           </div>

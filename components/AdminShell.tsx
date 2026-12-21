@@ -4,13 +4,15 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { LayoutDashboard, LogOut, Menu, Car, Inbox, Type, X } from 'lucide-react';
+import { LayoutDashboard, LogOut, Menu, Car, Inbox, Type, X, Settings, Star } from 'lucide-react';
 import { signOut } from 'next-auth/react';
 
 const links = [
   { href: '/admin', label: 'Pamje', icon: LayoutDashboard, exact: true },
   { href: '/admin/veturat', label: 'Veturat', icon: Car, exact: false },
+  { href: '/admin/featured', label: 'Faqja kryesore', icon: Star, exact: false, adminOnly: true },
   { href: '/admin/inquiries', label: 'Kërkesat', icon: Inbox, exact: false },
+  { href: '/admin/settings', label: 'Cilësimet', icon: Settings, exact: false, adminOnly: true },
   // Only the administrator account may rewrite page wording.
   { href: '/admin/teksti', label: 'Teksti', icon: Type, exact: false, adminOnly: true },
 ];

@@ -26,10 +26,10 @@ export function VehicleEditor({ vehicle }: { vehicle?: Vehicle }) {
   const [fuel, setFuel] = useState(vehicle?.fuel ?? '');
   const [transmission, setTransmission] = useState(vehicle?.transmission ?? '');
   const [price, setPrice] = useState(vehicle?.price?.toString() ?? '');
+  const [currency, setCurrency] = useState(vehicle?.currency ?? '');
   const [pricePublished, setPricePublished] = useState(vehicle?.pricePublished ?? false);
   const [status, setStatus] = useState<VehicleStatus>(vehicle?.status ?? 'unverified');
-  const [featured, setFeatured] = useState(vehicle?.featured ?? false);
-  const [published, setPublished] = useState(vehicle?.published !== false);
+  const [published, setPublished] = useState(vehicle?.published ?? false);
   const [description, setDescription] = useState(vehicle?.description ?? '');
   const [equipment, setEquipment] = useState(vehicle?.equipment.join('\n') ?? '');
   const [sourceUrl, setSourceUrl] = useState(vehicle?.sourceUrl ?? '');
@@ -110,9 +110,9 @@ export function VehicleEditor({ vehicle }: { vehicle?: Vehicle }) {
             fuel: fuel || null,
             transmission: transmission || null,
             price: price ? Number(price) : null,
+            currency: currency || null,
             pricePublished,
             status,
-            featured,
             published,
             archived: vehicle?.archived ?? false,
             description,
@@ -183,7 +183,20 @@ export function VehicleEditor({ vehicle }: { vehicle?: Vehicle }) {
           <span className="eyebrow">Transmisioni</span>
           <input maxLength={40} value={transmission} onChange={(event) => setTransmission(event.target.value)} className={fieldClass} />
         </label>
-        {numericField('Çmimi (€)', price, setPrice)}
+        {numericField('Çmimi', price, setPrice)}
+        <label className="block">
+          <span className="eyebrow">Valuta</span>
+          <input
+            type="text"
+            inputMode="text"
+            maxLength={3}
+            pattern="[A-Z]{3}"
+            value={currency ?? ''}
+            onChange={(event) => setCurrency(event.target.value.toUpperCase())}
+            placeholder="P.sh. EUR"
+            className={fieldClass}
+          />
+        </label>
         <label className="block">
           <span className="eyebrow">Slug i faqes</span>
           <input
@@ -245,14 +258,18 @@ export function VehicleEditor({ vehicle }: { vehicle?: Vehicle }) {
           Shfaq çmimin në faqe
         </label>
         <label className="inline-flex min-h-11 items-center gap-3">
-          <input type="checkbox" checked={featured} onChange={(event) => setFeatured(event.target.checked)} className="h-6 w-6 shrink-0 accent-champagne" />
-          Veturë e përzgjedhur
-        </label>
-        <label className="inline-flex min-h-11 items-center gap-3">
-          <input type="checkbox" checked={published} onChange={(event) => setPublished(event.target.checked)} className="h-6 w-6 shrink-0 accent-champagne" />
-          Publiko në faqe (hiqeni për ta mbajtur si skicë)
+          <input
+            type="checkbox"
+            checked={published}
+            onChange={(event) => setPublished(event.target.checked)}
+            className="h-6 w-6 shrink-0 accent-champagne"
+          />
+          Publiko në faqe
         </label>
       </div>
+      <p className="-mt-8 text-xs text-muted">
+        Përzgjedhja për faqen kryesore menaxhohet veçmas në panelin e kurimit të faqes kryesore.
+      </p>
 
       <section className="border-t border-ivory/10 pt-8">
         <div className="flex flex-wrap items-end justify-between gap-5">

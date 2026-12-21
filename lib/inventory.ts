@@ -1,18 +1,17 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import {
   VehicleStatus as DbVehicleStatus,
   type Vehicle as DbVehicle,
 } from '@/prisma/generated/client';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
+import { initialInventoryState, publicInventoryVehicles, readSourceInventory } from '@/lib/inventory-source';
 import { vehicleImageSchema } from '@/lib/vehicle-schema';
 import type { Contact, Vehicle, VehicleStatus } from '@/lib/vehicle-schema';
 
 export { vehicleImageSchema } from '@/lib/vehicle-schema';
 export type { Contact, ImageVariant, Vehicle, VehicleImage, VehicleStatus } from '@/lib/vehicle-schema';
 
-interface InventoryFile {
+export interface InventoryFile {
   generatedAt: string;
   contact: Contact;
   vehicles: Vehicle[];
@@ -32,14 +31,12 @@ const statusToDatabase: Record<VehicleStatus, DbVehicleStatus> = {
   unverified: DbVehicleStatus.UNVERIFIED,
 };
 
-let fileCache: InventoryFile | null = null;
-
-function readFileInventory(): InventoryFile {
-  if (!fileCache) {
-    const file = path.join(process.cwd(), 'data', 'inventory.json');
-    fileCache = JSON.parse(fs.readFileSync(file, 'utf8')) as InventoryFile;
-  }
-  return fileCache;
+async function readFileInventory(): Promise<InventoryFile> {
+  const inventory = await readSourceInventory();
+  return {
+    ...inventory,
+    vehicles: inventory.vehicles.map(initialInventoryState),
+  };
 }
 
 async function readDatabaseInventory(): Promise<InventoryFile> {
@@ -60,6 +57,9 @@ async function readDatabaseInventory(): Promise<InventoryFile> {
       secondaryPhone: settings.secondaryPhone,
       secondaryPhoneDisplay: settings.secondaryPhoneDisplay,
       location: settings.location,
+      facebookUrl: settings.facebookUrl,
+      instagramUrl: settings.instagramUrl,
+      availableLanguages: settings.availableLanguages,
     },
     vehicles,
   };
@@ -90,7 +90,7 @@ export async function getContact(): Promise<Contact> {
 }
 
 export async function getPublishedVehicles(): Promise<Vehicle[]> {
-  return (await readInventory()).vehicles.filter((vehicle) => !vehicle.archived && vehicle.published !== false);
+  return publicInventoryVehicles((await readInventory()).vehicles);
 }
 
 export async function getArchivedVehicles(): Promise<Vehicle[]> {
@@ -102,7 +102,9 @@ export async function getVehicleBySlug(slug: string): Promise<Vehicle | undefine
 }
 
 export async function getFeaturedVehicles(): Promise<Vehicle[]> {
-  return (await getPublishedVehicles()).filter((vehicle) => vehicle.featured);
+  return (await getPublishedVehicles())
+    .filter((vehicle) => vehicle.featured)
+    .sort((left, right) => (left.featuredOrder ?? Number.MAX_SAFE_INTEGER) - (right.featuredOrder ?? Number.MAX_SAFE_INTEGER));
 }
 
 export async function getBrands(): Promise<string[]> {

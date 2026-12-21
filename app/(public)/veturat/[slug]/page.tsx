@@ -68,7 +68,9 @@ export default async function VehiclePage({ params }: Params) {
   const similar = similarVehicles(vehicle, all);
   const name = `${vehicle.brand} ${vehicle.model}`;
   const year = formatYear(vehicle);
-  const price = formatPrice(vehicle.price, locale);
+  const price = vehicle.pricePublished && vehicle.currency
+    ? formatPrice(vehicle.price, vehicle.currency, locale)
+    : null;
   const figures = vehicleKeyFigures(vehicle, locale);
   const technical = vehicleTechnical(vehicle, locale);
   const lines = vehicle.description.split('\n').filter(Boolean);

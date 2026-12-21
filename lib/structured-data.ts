@@ -1,4 +1,5 @@
 import type { Vehicle } from './inventory';
+import type { Contact } from './inventory';
 import type { Locale } from './i18n';
 import { localizeHref } from './i18n';
 import { FACEBOOK_URL, SITE_NAME } from './site';
@@ -15,21 +16,25 @@ const availabilityByStatus: Record<Vehicle['status'], string | null> = {
   // The listing has not been confirmed yet, so no availability is asserted.
   unverified: null,
 };
-export function autoDealerSchema(locale: Locale, origin?: string) {
+export function autoDealerSchema(locale: Locale, origin: string | undefined, contact: Contact) {
   return {
     '@context': 'https://schema.org',
     '@type': 'AutoDealer',
     name: SITE_NAME,
     url: absolute(localizeHref('/', locale), origin),
-    telephone: '+383 48 800 325',
+    telephone: contact.phone,
     address: {
       '@type': 'PostalAddress',
+      streetAddress: contact.location,
       addressLocality: 'Çagllavicë',
       addressRegion: 'Prishtinë',
       addressCountry: 'KX',
     },
     areaServed: 'Kosovë',
-    sameAs: [FACEBOOK_URL],
+    sameAs: [
+      contact.facebookUrl === undefined ? FACEBOOK_URL : contact.facebookUrl,
+      contact.instagramUrl,
+    ].filter((url): url is string => Boolean(url)),
   };
 }
 
@@ -37,7 +42,7 @@ export function vehicleSchema(vehicle: Vehicle, locale: Locale, origin?: string)
   const name = `${vehicle.brand} ${vehicle.model}`;
   const url = absolute(localizeHref(`/veturat/${encodeURIComponent(vehicle.slug)}`, locale), origin);
   const availability = availabilityByStatus[vehicle.status];
-  const canOffer = vehicle.pricePublished && vehicle.price !== null;
+  const canOffer = vehicle.pricePublished && vehicle.price !== null && Boolean(vehicle.currency);
 
   const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',
@@ -64,7 +69,7 @@ export function vehicleSchema(vehicle: Vehicle, locale: Locale, origin?: string)
     const offer: Record<string, unknown> = {
       '@type': 'Offer',
       price: vehicle.price,
-      priceCurrency: 'EUR',
+      priceCurrency: vehicle.currency,
       itemCondition: 'https://schema.org/UsedCondition',
       url,
       seller: { '@type': 'Organization', name: SITE_NAME },

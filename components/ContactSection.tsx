@@ -1,17 +1,19 @@
 import { ArrowUpRight, MessageCircle, Phone } from 'lucide-react';
 import type { Contact } from '@/lib/inventory';
 import { telHref, whatsappHref } from '@/lib/format';
-import { DIRECTIONS_URL, FACEBOOK_URL, MAP_EMBED_URL } from '@/lib/site';
+import { directionsUrl, FACEBOOK_URL, mapEmbedUrl } from '@/lib/site';
 import { getMessages, type CopyBag, type Locale } from '@/lib/i18n';
 
 export function ContactRows({ contact, locale, copy: override }: { contact: Contact; locale: Locale; copy?: CopyBag }) {
   const copy = override ?? getMessages(locale);
+  const facebookUrl = contact.facebookUrl === undefined ? FACEBOOK_URL : contact.facebookUrl;
   const rows = [
     { label: copy.phone, value: contact.phoneDisplay, href: telHref(contact.phone) },
     { label: copy.alternatePhone, value: contact.secondaryPhoneDisplay, href: telHref(contact.secondaryPhone) },
     { label: copy.whatsapp, value: contact.phoneDisplay, href: whatsappHref(contact.whatsapp), external: true },
-    { label: 'Facebook', value: 'Auto Salloni VALI', href: FACEBOOK_URL, external: true },
-    { label: copy.location, value: contact.location, href: DIRECTIONS_URL, external: true },
+    ...(facebookUrl ? [{ label: 'Facebook', value: 'Auto Salloni VALI', href: facebookUrl, external: true }] : []),
+    ...(contact.instagramUrl ? [{ label: 'Instagram', value: 'Auto Salloni VALI', href: contact.instagramUrl, external: true }] : []),
+    { label: copy.location, value: contact.location, href: directionsUrl(contact.location), external: true },
   ];
 
   return (
@@ -84,7 +86,7 @@ export function ContactSection({ contact, locale, copy: override }: { contact: C
 
           <div className="lg:col-span-7">
             <iframe
-              src={MAP_EMBED_URL}
+              src={mapEmbedUrl(contact.location)}
               title={locale === 'en'
                 ? 'Map showing Auto Salloni VALI in Çagllavicë, Prishtina'
                 : 'Harta e vendndodhjes së Auto Salloni VALI në Çagllavicë, Prishtinë'}
@@ -93,7 +95,7 @@ export function ContactSection({ contact, locale, copy: override }: { contact: C
               className="h-[260px] w-full border border-ivory/10 sm:h-[360px] lg:h-full lg:min-h-[560px]"
             />
             <a
-              href={DIRECTIONS_URL}
+              href={directionsUrl(contact.location)}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 inline-flex min-h-11 items-center gap-2 text-[12px] tracking-[0.2em] uppercase text-ivory/80 transition-colors hover:text-champagne active:text-champagne lg:hidden"

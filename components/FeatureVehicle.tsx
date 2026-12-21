@@ -15,7 +15,9 @@ interface Props {
 export function FeatureVehicle({ vehicle, mirrored = false, priority = false, locale = 'sq' }: Props) {
   const image = vehicle.images[0];
   const specs = vehicleSpecs(vehicle, locale);
-  const price = formatPrice(vehicle.price, locale);
+  const price = vehicle.pricePublished && vehicle.currency
+    ? formatPrice(vehicle.price, vehicle.currency, locale)
+    : null;
   const copy = getMessages(locale);
   const href = localizeHref(`/veturat/${vehicle.slug}`, locale);
 

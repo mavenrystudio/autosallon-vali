@@ -98,7 +98,7 @@ export default async function HomePage() {
     },
     {
       label: copy.colPriced,
-      count: published.filter((v) => v.pricePublished && v.price !== null).length,
+      count: published.filter((v) => v.pricePublished && v.price !== null && v.currency !== null && v.currency !== undefined).length,
       query: 'cmimiNga=1',
     },
   ].filter((row) => row.count > 0);
@@ -112,7 +112,7 @@ export default async function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(autoDealerSchema(locale, origin)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(autoDealerSchema(locale, origin, contact)) }}
       />
       <Hero
         photo={lotWide(copy.heroAlt)}

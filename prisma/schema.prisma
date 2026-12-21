@@ -75,11 +75,12 @@ model Vehicle {
   fuel           String?
   transmission   String?
   price          Int?
-  currency       String               @default("EUR") @db.Char(3)
+  currency       String?              @db.Char(3)
   pricePublished Boolean              @default(false)
   published      Boolean              @default(false)
   status         VehicleStatus        @default(UNVERIFIED)
   featured       Boolean              @default(false)
+  featuredOrder  Int?
   equipment      String[]             @default([])
   description    String               @db.Text
   sourceCaption  String               @db.Text

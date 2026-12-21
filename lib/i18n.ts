@@ -460,7 +460,7 @@ const messages = {
     contactWhere: 'Where we are',
     contactWhereBody: 'The showroom is in Çagllavicë, Prishtina. The posts do not carry a street address, so the map points to the area and a phone call gives the directions.',
     contactHours: 'Opening times and visits',
-    contactHoursBody: 'Opening hours are not published in the dealership’s posts. Call to arrange a visit or a test drive.',
+    contactHoursBody: 'Opening hours are not published in the dealership’s posts. Call to arrange a visit.',
     contactWritten: 'The written channel',
     contactWrittenBody: 'An email address is not published in the dealership’s posts. Use WhatsApp for a short message and the form here for a detailed question.',
     contactDirections: 'Open in Google Maps',

@@ -14,10 +14,10 @@ export const vehicleInputSchema = z.object({
   fuel: z.string().trim().max(40).nullable(),
   transmission: z.string().trim().max(40).nullable(),
   price: nullableNumber(0, 10_000_000),
+  currency: z.string().regex(/^[A-Z]{3}$/).nullable(),
   pricePublished: z.boolean(),
   status: z.enum(['available', 'reserved', 'sold', 'unverified']),
-  featured: z.boolean(),
-  published: z.boolean().default(true),
+  published: z.boolean().default(false),
   archived: z.boolean().default(false),
   description: z.string().trim().max(10_000),
   equipment: z.array(z.string().trim().min(1).max(120)).max(60),
@@ -27,7 +27,14 @@ export const vehicleInputSchema = z.object({
   ]).optional(),
   postedAt: z.union([z.literal(''), z.string().regex(/^\d{4}-\d{2}-\d{2}$/)]).optional(),
   images: z.array(vehicleImageSchema).max(30),
-}).strict();
+}).strict().superRefine((value, context) => {
+  if (value.published && value.archived) {
+    context.addIssue({ code: 'custom', path: ['published'], message: 'Archived vehicles cannot be published.' });
+  }
+  if (value.pricePublished && (value.price == null || value.currency == null)) {
+    context.addIssue({ code: 'custom', path: ['pricePublished'], message: 'Price visibility requires an entered price and currency.' });
+  }
+});
 
 export type VehicleInput = z.infer<typeof vehicleInputSchema>;
 

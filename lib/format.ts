@@ -7,9 +7,15 @@ export function formatMileage(km: number | null, locale: Locale = 'sq'): string 
   return km == null ? null : `${number} km`;
 }
 
-export function formatPrice(eur: number | null, locale: Locale = 'sq'): string | null {
-  const number = new Intl.NumberFormat(locale === 'en' ? 'en-GB' : 'de-DE').format(eur ?? 0);
-  return eur == null ? null : `${number} €`;
+export function formatPrice(amount: number | null, currency: string | null, locale: Locale = 'sq'): string | null {
+  if (amount == null) return null;
+  const numberLocale = locale === 'en' ? 'en-GB' : 'sq-AL';
+  if (!currency) return new Intl.NumberFormat(numberLocale).format(amount);
+  return new Intl.NumberFormat(numberLocale, {
+    style: 'currency',
+    currency,
+    maximumFractionDigits: 0,
+  }).format(amount);
 }
 
 export function formatYear(v: Pick<Vehicle, 'year' | 'month'>): string | null {

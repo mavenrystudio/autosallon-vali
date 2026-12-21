@@ -59,3 +59,11 @@ export const MAPS_QUERY = 'Çagllavicë, Prishtinë, Kosovë';
 export const DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAPS_QUERY)}`;
 
 export const MAP_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(MAPS_QUERY)}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+
+export function directionsUrl(location: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`;
+}
+
+export function mapEmbedUrl(location: string): string {
+  return `https://maps.google.com/maps?q=${encodeURIComponent(location)}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+}

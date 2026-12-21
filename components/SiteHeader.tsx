@@ -19,6 +19,8 @@ export function SiteHeader({ contact, locale }: { contact: Contact; locale: Loca
   const searchParams = useSearchParams();
   const reduceMotion = useReducedMotion();
   const copy = getMessages(locale);
+  const languageOptions = contact.availableLanguages ?? ['sq', 'en'];
+  const showLanguageSwitcher = languageOptions.length > 1;
   const search = searchParams.toString();
   const currentPath = `${pathname}${search ? `?${search}` : ''}`;
 
@@ -153,7 +155,7 @@ export function SiteHeader({ contact, locale }: { contact: Contact; locale: Loca
           </nav>
 
           <div className="hidden items-center gap-4 md:flex xl:gap-6">
-            <div role="group" className="flex items-center gap-1 text-[12px] tracking-[0.12em]" aria-label={copy.language}>
+            <div role="group" className={`${showLanguageSwitcher ? 'flex' : 'hidden'} items-center gap-1 text-[12px] tracking-[0.12em]`} aria-label={copy.language}>
               <Link
                 href={albanianHref}
                 aria-label={locale === 'en' ? 'Albanian' : 'Shqip'}
@@ -190,7 +192,7 @@ export function SiteHeader({ contact, locale }: { contact: Contact; locale: Loca
           </div>
 
           <div className="flex items-center gap-0.5 sm:gap-2 md:hidden">
-            <div role="group" className="flex items-center text-[12px] tracking-[0.12em]" aria-label={copy.language}>
+            <div role="group" className={`${showLanguageSwitcher ? 'flex' : 'hidden'} items-center text-[12px] tracking-[0.12em]`} aria-label={copy.language}>
               <Link
                 href={albanianHref}
                 aria-label={locale === 'en' ? 'Albanian' : 'Shqip'}

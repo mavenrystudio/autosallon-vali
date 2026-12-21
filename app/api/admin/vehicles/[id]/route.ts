@@ -63,11 +63,13 @@ export async function PUT(request: Request, { params }: RouteContext) {
         engine: input.engine || null,
         fuel: input.fuel || null,
         transmission: input.transmission || null,
-        price: input.price != null && input.pricePublished ? input.price : null,
-        pricePublished: input.price != null && input.pricePublished,
+        price: input.price,
+        currency: input.currency,
+        pricePublished: input.price != null && input.currency != null && input.pricePublished,
         status: toDatabaseStatus(input.status),
-        featured: input.featured,
         published: input.published,
+        featured: input.published && !input.archived ? existing.featured : false,
+        featuredOrder: input.published && !input.archived ? existing.featuredOrder : null,
         archived: input.archived,
         equipment: input.equipment,
         description: input.description,
@@ -110,9 +112,24 @@ export async function PATCH(request: Request, { params }: RouteContext) {
   }
 
   const { id } = await params;
+  if (change.published === true) {
+    const vehicle = await prisma.vehicle.findUnique({
+      where: { id },
+      select: { archived: true },
+    });
+    if (!vehicle) return NextResponse.json({ error: 'Vetura nuk u gjet.' }, { status: 404 });
+    if (vehicle.archived) {
+      return NextResponse.json({ error: 'Veturat e arkivuara nuk mund të publikohen.' }, { status: 400 });
+    }
+  }
   const data: Prisma.VehicleUpdateManyMutationInput = {};
   if (change.archived !== undefined) data.archived = change.archived;
   if (change.published !== undefined) data.published = change.published;
+  if (change.archived === true) {
+    data.published = false;
+    data.featured = false;
+    data.featuredOrder = null;
+  }
   if (change.status !== undefined) data.status = toDatabaseStatus(change.status);
 
   const updated = await prisma.vehicle.updateMany({ where: { id }, data });

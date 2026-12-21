@@ -8,6 +8,7 @@ export type { CopyPage } from './content-keys';
 /** The shipped wording plus whatever the dealership has stored for this page. */
 export async function getPageCopy(page: CopyPage, locale: Locale): Promise<CopyBag> {
   const allowed = new Set<string>(PAGE_KEYS[page]);
+  if (process.env.INVENTORY_SOURCE === 'file') return baseCopy(locale);
   const rows = await prisma.pageCopy.findMany({ where: { page, locale } });
   const copy = baseCopy(locale);
   for (const row of rows) {

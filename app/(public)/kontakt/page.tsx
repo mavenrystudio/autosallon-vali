@@ -8,7 +8,7 @@ import { localizeHref } from '@/lib/i18n';
 import { getPageCopy } from '@/lib/content';
 import { getLocale } from '@/lib/i18n-server';
 import { autoDealerSchema } from '@/lib/structured-data';
-import { DIRECTIONS_URL, MAP_EMBED_URL, openGraph, siteOrigin } from '@/lib/site';
+import { directionsUrl, mapEmbedUrl, openGraph, siteOrigin } from '@/lib/site';
 
 export async function generateMetadata(): Promise<Metadata> {
   const [locale] = await Promise.all([getLocale(), siteOrigin()]);
@@ -44,7 +44,7 @@ export default async function ContactPage() {
     <div className="mx-auto max-w-[1440px] px-5 pb-20 pt-24 sm:px-6 sm:pb-32 sm:pt-32 lg:px-12 lg:pb-36 lg:pt-40">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(autoDealerSchema(locale, origin)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(autoDealerSchema(locale, origin, contact)) }}
       />
 
       <div className="flex items-center gap-3">
@@ -83,7 +83,7 @@ export default async function ContactPage() {
 
         <div className="lg:col-span-7">
           <iframe
-            src={MAP_EMBED_URL}
+            src={mapEmbedUrl(contact.location)}
             title={locale === 'en'
               ? 'Map showing Auto Salloni VALI in Çagllavicë, Prishtina'
               : 'Harta e vendndodhjes së Auto Salloni VALI në Çagllavicë, Prishtinë'}
@@ -92,7 +92,7 @@ export default async function ContactPage() {
             className="h-[260px] w-full border border-ivory/10 sm:h-[420px] lg:h-full lg:min-h-[520px]"
           />
           <a
-            href={DIRECTIONS_URL}
+            href={directionsUrl(contact.location)}
             target="_blank"
             rel="noopener noreferrer"
             className="group mt-4 inline-flex min-h-11 items-center gap-2 text-[12px] tracking-[0.22em] uppercase text-ivory transition-colors hover:text-champagne sm:mt-5"

@@ -5,7 +5,7 @@ import { getContact, getInventoryStats, getPublishedVehicles } from '@/lib/inven
 import { localizeHref } from '@/lib/i18n';
 import { getPageCopy } from '@/lib/content';
 import { getLocale } from '@/lib/i18n-server';
-import { DIRECTIONS_URL, openGraph, siteOrigin } from '@/lib/site';
+import { directionsUrl, openGraph, siteOrigin } from '@/lib/site';
 import { telHref } from '@/lib/format';
 import { lotWide, officeFront } from '@/lib/dealership-photos';
 import { Reveal } from '@/components/Reveal';
@@ -112,7 +112,7 @@ export default async function AboutPage() {
             </address>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
               <a
-                href={DIRECTIONS_URL}
+                href={directionsUrl(contact.location)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex min-h-12 items-center justify-center gap-3 bg-ivory px-7 text-[12px] font-medium tracking-[0.22em] uppercase text-ink transition-colors duration-300 hover:bg-champagne"
@@ -164,7 +164,7 @@ export default async function AboutPage() {
               </h2>
               <p className="mt-5 max-w-[54ch] text-lede text-ivory/80 sm:mt-7">{copy.aboutOfficeBody}</p>
               <a
-                href={DIRECTIONS_URL}
+                href={directionsUrl(contact.location)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group mt-7 inline-flex min-h-12 w-full items-center justify-center gap-3 bg-ivory px-7 text-[12px] font-medium tracking-[0.22em] uppercase text-ink transition-colors duration-300 hover:bg-champagne active:bg-champagne sm:mt-9 sm:w-auto"

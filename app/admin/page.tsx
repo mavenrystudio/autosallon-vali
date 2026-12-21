@@ -23,15 +23,15 @@ export default async function AdminHome() {
     );
   }
 
-  const [total, archived, featured, newInquiries, openInquiries] = await Promise.all([
+  const [total, archived, featured, published, newInquiries, openInquiries] = await Promise.all([
     prisma.vehicle.count(),
     prisma.vehicle.count({ where: { archived: true } }),
-    prisma.vehicle.count({ where: { featured: true } }),
+    prisma.vehicle.count({ where: { featured: true, published: true, archived: false } }),
+    prisma.vehicle.count({ where: { published: true, archived: false } }),
     prisma.lead.count({ where: { status: 'NEW' } }),
     prisma.lead.count(),
   ]);
 
-  const published = total - archived;
   const stats = [
     { label: 'Vetura gjithsej', value: total, icon: Car },
     { label: 'Të publikuara', value: published, icon: ArrowUpRight },
@@ -69,6 +69,16 @@ export default async function AdminHome() {
           <span>
             <span className="eyebrow block">Inventari</span>
             <span className="mt-2 block">Menaxho listimet dhe fotografitë</span>
+          </span>
+          <ArrowUpRight className="h-4 w-4 shrink-0 text-champagne" aria-hidden />
+        </Link>
+        <Link
+          href="/admin/featured"
+          className="flex min-h-11 items-center justify-between gap-4 border border-ivory/10 bg-surface px-5 py-5 text-sm text-ivory transition-colors hover:border-champagne"
+        >
+          <span>
+            <span className="eyebrow block">Faqja kryesore</span>
+            <span className="mt-2 block">Përzgjidh dhe rendit veturat e publikuara</span>
           </span>
           <ArrowUpRight className="h-4 w-4 shrink-0 text-champagne" aria-hidden />
         </Link>

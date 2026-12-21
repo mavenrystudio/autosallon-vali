@@ -50,6 +50,12 @@ function listingLabel(published: boolean, archived: boolean): string {
   return published ? 'Në faqe' : 'Skicë';
 }
 
+function priceLabel(price: number | null, currency: string | null | undefined): string {
+  const formatted = formatPrice(price, currency ?? null);
+  if (!formatted) return 'Pa çmim';
+  return currency ? formatted : `${formatted} · Pa valutë`;
+}
+
 function pageHref(filters: AdminVehicleFilters, page: number): string {
   const params = new URLSearchParams();
   if (filters.q) params.set('q', filters.q);
@@ -265,8 +271,8 @@ export default async function AdminVehiclesPage({ searchParams }: { searchParams
               {vehicle.brand} {vehicle.model} {vehicle.year ?? ''}
             </Link>
             <p className="mt-1 text-xs text-muted">
-              {formatPrice(vehicle.price) ?? 'Pa çmim'} · {vehicle.images.length} fotografi ·{' '}
-              {listingLabel(vehicle.published !== false, vehicle.archived)}
+              {priceLabel(vehicle.price, vehicle.currency)} · {vehicle.images.length} fotografi ·{' '}
+                {listingLabel(vehicle.published === true, vehicle.archived)}
               {vehicle.featured ? ' · E përzgjedhur' : ''}
             </p>
             <div className="mt-3 border-t border-ivory/10 pt-3">
@@ -309,11 +315,11 @@ export default async function AdminVehiclesPage({ searchParams }: { searchParams
                     <span className="ml-3 text-[11px] uppercase tracking-wide text-champagne">E përzgjedhur</span>
                   )}
                 </td>
-                <td className="py-4 pr-4 text-xs whitespace-nowrap text-muted">{formatPrice(vehicle.price) ?? 'Pa çmim'}</td>
+                <td className="py-4 pr-4 text-xs whitespace-nowrap text-muted">{priceLabel(vehicle.price, vehicle.currency)}</td>
                 <td className="py-4 pr-4 text-xs text-muted">{STATUS_LABEL[vehicle.status]}</td>
                 <td className="py-4 pr-4 text-xs text-muted">{vehicle.images.length}</td>
                 <td className="py-4 pr-4 text-xs text-muted">
-                  {listingLabel(vehicle.published !== false, vehicle.archived)}
+                  {listingLabel(vehicle.published === true, vehicle.archived)}
                 </td>
                 <td className="py-4">
                   <AdminVehicleActions
