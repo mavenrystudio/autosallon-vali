@@ -14,3 +14,4 @@ tsconfig.tsbuildinfo
 # Research scratch output
 .research/_chk/
 .research/_tmp_img/
+.neon
